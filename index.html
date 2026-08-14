@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Türk Slot Casino Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="casino-container">
+        <!-- Bakiye Paneli -->
+        <div class="header">
+            <h1>🎰 TÜRK CASINO</h1>
+            <div class="balance-card">
+                <span>Bakiye:</span>
+                <strong id="balance">1.000,00 ₺</strong>
+            </div>
+        </div>
+
+        <!-- Slot Oyun Alanı -->
+        <div class="slot-machine">
+            <div class="reels">
+                <div class="reel" id="reel1">🍒</div>
+                <div class="reel" id="reel2">🍋</div>
+                <div class="reel" id="reel3">🔔</div>
+            </div>
+
+            <!-- Durum Mesajı -->
+            <div class="status-message" id="message">Şansınızı deneyin!</div>
+
+            <!-- Bahis ve Kontrol -->
+            <div class="controls">
+                <div class="bet-input">
+                    <label for="bet-amount">Bahis Tutarı (₺):</label>
+                    <input type="number" id="bet-amount" value="50" min="10" step="10">
+                </div>
+                <button id="spin-btn" onclick="spin()">ÇEVİR 🎰</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
