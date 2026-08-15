@@ -3,40 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Türk Slot Casino Demo</title>
+    <title>Grand Neo-Tokio Casino</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="casino-container">
-        <!-- Bakiye Paneli -->
-        <div class="header">
-            <h1>🎰 TÜRK CASINO</h1>
-            <div class="balance-card">
-                <span>Bakiye:</span>
-                <strong id="balance">1.000,00 ₺</strong>
+    <div class="main-casino-panel">
+        
+        <!-- Yuqori panel: Sarlavha va Bakiye -->
+        <div class="casino-header">
+            <h1 class="neon-title">🎰 GRAND CASINO</h1>
+            <div class="bakiye-container neon-border-cyan">
+                <span class="bakiye-label">Bakiye</span>
+                <strong id="balance" class="bakiye-value text-glow-green">1.000,00 ₺</strong>
             </div>
         </div>
 
-        <!-- Slot Oyun Alanı -->
-        <div class="slot-machine">
+        <!-- O'rta panel: Slot Slot Mashinasi (Shisha effektli) -->
+        <div class="slot-machine-wrapper glass-panel">
             <div class="reels">
                 <div class="reel" id="reel1">🍒</div>
+                <div class="reel-divider"></div>
                 <div class="reel" id="reel2">🍋</div>
+                <div class="reel-divider"></div>
                 <div class="reel" id="reel3">🔔</div>
             </div>
-
-            <!-- Durum Mesajı -->
-            <div class="status-message" id="message">Şansınızı deneyin!</div>
-
-            <!-- Bahis ve Kontrol -->
-            <div class="controls">
-                <div class="bet-input">
-                    <label for="bet-amount">Bahis Tutarı (₺):</label>
-                    <input type="number" id="bet-amount" value="50" min="10" step="10">
-                </div>
-                <button id="spin-btn" onclick="spin()">ÇEVİR 🎰</button>
+            
+            <!-- Golografik Xabar Paneli -->
+            <div class="hologram-display">
+                <div class="status-message" id="message">Hoşgeldiniz!</div>
             </div>
+        </div>
+
+        <!-- Pastki panel: Boshqaruvlar (Futuristik) -->
+        <div class="controls-panel">
+            <div class="bahis-controls">
+                <label for="bet-amount" class="bahis-label">Bahis (₺)</label>
+                <input type="number" id="bet-amount" class="neon-input-pink" value="50" min="10" step="10">
+            </div>
+            
+            <button id="spin-btn" class="spin-button-ruby" onclick="spin()">
+                <span class="spin-text">ÇEVİR 🎲</span>
+                <div class="spin-glow"></div>
+            </button>
+        </div>
+        
+        <!-- Dekorativ oltin chiplar (Faqat vizual) -->
+        <div class="floating-chips">
+            <div class="chip gold-chip"></div>
+            <div class="chip gold-chip"></div>
+            <div class="chip gold-chip"></div>
         </div>
     </div>
 
