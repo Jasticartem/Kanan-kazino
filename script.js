@@ -1,8 +1,13 @@
-let currentBalance = 1000.00; // Başlangıç bakiyesi (Türk Lirası)
+let currentBalance = 1000.00; 
 const symbols = ['🍒', '🍋', '🔔', '💎', '7️⃣'];
 
 function updateBalanceDisplay() {
-    document.getElementById('balance').innerText = `${currentBalance.toLocaleString('tr-TR', { minimumFractionDigits: 2 })} ₺`;
+    // Turkcha formatlash: 1.000,00 ₺
+    const formattedBalance = currentBalance.toLocaleString('tr-TR', { 
+        minimumFractionDigits: 2, 
+        maximumFractionDigits: 2 
+    });
+    document.getElementById('balance').innerText = `${formattedBalance} ₺`;
 }
 
 function getRandomSymbol() {
@@ -15,71 +20,92 @@ function spin() {
     const messageEl = document.getElementById('message');
     const spinBtn = document.getElementById('spin-btn');
 
-    // Doğrulama (Validation)
+    // To'lovni tekshirish
     if (isNaN(betAmount) || betAmount <= 0) {
-        messageEl.innerText = "⚠️ Lütfen geçerli bir bahis tutarı girin!";
-        messageEl.style.color = "#e74c3c";
+        showMessage("⚠️ Geçerli bir bahis girin!", "#ff00de");
         return;
     }
 
     if (betAmount > currentBalance) {
-        messageEl.innerText = "❌ Bakiyeniz yetersiz!";
-        messageEl.style.color = "#e74c3c";
+        showMessage("❌ Bakiye yetersiz!", "#ff5555");
         return;
     }
 
-    // Bahis tutarını bakiyeden düşme
+    // Balansni kamaytirish
     currentBalance -= betAmount;
     updateBalanceDisplay();
 
+    // Boshqaruvlarni bloklash va animatsiyani boshlash
     spinBtn.disabled = true;
-    messageEl.innerText = "Dönüyor...";
-    messageEl.style.color = "#f39c12";
+    showMessage("Çevriliyor...", "#00f2fe");
+    
+    const reels = [
+        document.getElementById('reel1'),
+        document.getElementById('reel2'),
+        document.getElementById('reel3')
+    ];
 
-    // Dönme animasyonu
+    // Animatsiya (Aylanish effekti)
+    reels.forEach(reel => reel.classList.add('spinning'));
+
     let spins = 0;
     const interval = setInterval(() => {
-        document.getElementById('reel1').innerText = getRandomSymbol();
-        document.getElementById('reel2').innerText = getRandomSymbol();
-        document.getElementById('reel3').innerText = getRandomSymbol();
+        reels.forEach(reel => reel.innerText = getRandomSymbol());
         spins++;
 
-        if (spins > 15) {
+        if (spins > 20) {
             clearInterval(interval);
+            // Animatsiyani to'xtatish va natijani hisoblash
+            reels.forEach(reel => reel.classList.remove('spinning'));
             finishSpin(betAmount);
         }
-    }, 100);
+    }, 50); // Tezroq aylanish
 }
 
 function finishSpin(betAmount) {
-    const res1 = getRandomSymbol();
-    const res2 = getRandomSymbol();
-    const res3 = getRandomSymbol();
+    const res = [getRandomSymbol(), getRandomSymbol(), getRandomSymbol()];
 
-    document.getElementById('reel1').innerText = res1;
-    document.getElementById('reel2').innerText = res2;
-    document.getElementById('reel3').innerText = res3;
+    document.getElementById('reel1').innerText = res[0];
+    document.getElementById('reel2').innerText = res[1];
+    document.getElementById('reel3').innerText = res[2];
 
-    const messageEl = document.getElementById('message');
-
-    // Kazanç Durumları
-    if (res1 === res2 && res2 === res3) {
-        // 3 aynı sembol -> 5 kat kazanma
-        const winAmount = betAmount * 5;
+    // Yutuq shartlari
+    if (res[0] === res[1] && res[1] === res[2]) {
+        // JACKPOT: 3 ta bir xil symbol -> 10 baravar yutuq
+        const winAmount = betAmount * 10;
         currentBalance += winAmount;
-        messageEl.innerText = `🎉 TEBRİKLER! ${winAmount.toFixed(2)} ₺ kazandınız!`;
-        messageEl.style.color = "#2ecc71";
-    } else if (res1 === res2 || res2 === res3 || res1 === res3) {
-        // 2 aynı sembol -> 2 kat kazanma
-        const winAmount = betAmount * 2;
+        showMessage(`🎉 JACKPOT! ${winAmount.toFixed(2)} ₺ kazandınız!`, "#00ff88");
+        triggerWinEffect("#00ff88");
+    } else if (res[0] === res[1] || res[1] === res[2] || res[0] === res[2]) {
+        // ODD WIN: 2 ta bir xil symbol -> 3 baravar yutuq
+        const winAmount = betAmount * 3;
         currentBalance += winAmount;
-        messageEl.innerText = `👏 Harika! ${winAmount.toFixed(2)} ₺ kazandınız!`;
-        messageEl.style.color = "#2ecc71";
+        showMessage(`👏 Tebrikler! ${winAmount.toFixed(2)} ₺ kazandınız!`, "#00ff88");
+        triggerWinEffect("#ffd700");
     } else {
-        messageEl.innerText = "❌ Maalesef kaybettiniz. Tekrar deneyin!";
-        messageEl.style.color = "#e74c3c";
+        // LOSE
+        showMessage("❌ Kaybettiniz. Tekrar deneyin!", "#ff5555");
     }
 
     updateBalanceDisplay();
     document.getElementById('spin-btn').disabled = false;
 }
+
+function showMessage(text, color) {
+    const messageEl = document.getElementById('message');
+    messageEl.innerText = text;
+    messageEl.style.color = color;
+    messageEl.style.textShadow = `0 0 5px ${color}`;
+}
+
+// Yutganda qisqa neon chaqnash effekti
+function triggerWinEffect(color) {
+    const panel = document.querySelector('.main-casino-panel');
+    panel.style.boxShadow = `0 0 50px ${color}`;
+    setTimeout(() => {
+        panel.style.boxShadow = "0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255, 215, 0, 0.1)";
+    }, 500);
+}
+
+// Dastlabki balans
+updateBalanceDisplay();
